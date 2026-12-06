@@ -127,8 +127,6 @@ If you use this corpus in your research, please cite:
 
 Saveliev, Kuchakov (2024). The Russian Legislative Corpus. [arXiv:2406.04855](https://arxiv.org/abs/2406.04855).
 
-Other publications by the authors are listed under [Publications using the corpus](#publications-using-the-corpus).
-
 ```bibtex
 @article{saveliev2024russian,
   title={The {R}ussian {L}egislative {C}orpus},

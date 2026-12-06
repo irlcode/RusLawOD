@@ -127,8 +127,6 @@
 
 Saveliev, Kuchakov (2024). The Russian Legislative Corpus. [arXiv:2406.04855](https://arxiv.org/abs/2406.04855).
 
-Другие работы авторов перечислены в разделе [«Публикации на данных корпуса»](#публикации-на-данных-корпуса).
-
 ```bibtex
 @article{saveliev2024russian,
   title={The {R}ussian {L}egislative {C}orpus},
