@@ -1,23 +1,26 @@
 # `RusLawOD`: Russian Law Open Data
-[![Hugging Face](https://img.shields.io/badge/🤗_Hugging_Face-_oItsMineZ)](https://huggingface.co/datasets/irlspbru/RusLawOD) &nbsp;&nbsp;&nbsp; [![arXiv](https://img.shields.io/badge/arXiv-2406.04855-b31b1b.svg)](https://arxiv.org/abs/2406.04855) &nbsp;&nbsp;&nbsp; [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/) &nbsp;&nbsp;&nbsp; ![R](https://img.shields.io/badge/R-4.0+-blue) &nbsp;&nbsp;&nbsp; ![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
 
-‘RusLawOD’ is a corpus of texts of Russian Federation legal acts and their metadata covering 1991 to Aug, 2026. The corpus collects all 308,056 texts (198,777,737 tokens) of laws, non-secret federal regulations and acts, along with their metadata.
+**English** | [Русский](README.ru.md)
+
+[![Hugging Face](https://img.shields.io/badge/🤗_Hugging_Face-RusLawOD-yellow)](https://huggingface.co/datasets/irlspbru/RusLawOD) &nbsp;&nbsp;&nbsp; [![arXiv](https://img.shields.io/badge/arXiv-2406.04855-b31b1b.svg)](https://arxiv.org/abs/2406.04855) &nbsp;&nbsp;&nbsp; [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/) &nbsp;&nbsp;&nbsp; ![R](https://img.shields.io/badge/R-4.0+-blue) &nbsp;&nbsp;&nbsp; ![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)
+
+`RusLawOD` is a corpus of legal acts of the Russian Federation and their metadata, covering the period from 1991 to July 2026. It comprises 308,056 texts (198,777,737 tokens) of laws, non-classified federal regulations and other acts, together with their metadata.
 
 `Version 3.1`
 
-## Scientific references
+If you use RusLawOD in your research, please cite it (see [Citation](#citation)).
 
-If you use this corpus in your scientific work, please cite as: Saveliev, Kuchakov (2024) The Russian Legislative Corpus. [arXiv:2406.04855](https://arxiv.org/abs/2406.04855). See more works of authors below.
+## Background
 
-## State of affairs
+Since 1990, Russian legislation has been published in official print gazettes, and since 1990 normative legal acts cannot enter into force without official publication. Some attempts to build electronic databases of legal acts were made in the 1980s. In the early 1990s, commercial information companies created proprietary databases of legislation and court decisions. Since 2011, legal acts have been officially published on the Official Internet Portal of Legal Information ([pravo.gov.ru](http://pravo.gov.ru)). The portal now covers federal, regional and municipal legislation, but its coverage is incomplete. Moreover, officially published documents are available there only as images (scanned TIFF files or PDFs without a text layer).
 
-Russian legislation were published in official paper journals since 1990. Since 1990 legal normative acts cannot enter into force without official publication. Some effort to make electronic databases of legal acts was made in the 1980s.  In the early 1990s commercial information companies created proprietary databases of legislation and court decisions. Starting from 2011 legal acts are supposed to be officially published at the Official Internet portal of legal information ([pravo.gov.ru](http://pravo.gov.ru)). Now it includes both federal, regional, and municipal legislation, but the information is not complete. However, such documents are only in graphical format (scanned TIFF or PDF without a text layer). We use the most convenient source that my be considered as the most authoritative as we can get: "IPS Zakonodatelstvo RF" (Information Legal System "The legislation of Russian Federation" that is a part of pravo.gov.ru portal, but is not considered as official publication (i.e. the date of the publication in this source may not be considered as the date of official publication and the text is not as equal in legal status as a text with signature).
+We therefore use the most convenient source that can also be regarded as the most authoritative one available: IPS Zakonodatelstvo Rossii (the information legal system “Legislation of Russia”), which is part of the pravo.gov.ru portal. Publication in this system is not considered official: the date a document appears there is not the date of its official publication, and its text does not have the same legal status as the signed original.
 
-## This corpus
+## Corpus contents
 
-This corpus (as of version `3.1`) includes XML files representing laws of Russian Federation, decrees by the President of RF, regulations by the government published as of July, 2026, last updated from the state source on August, 2, 2026. XML files feature legal metadata extracted from various sources and the respective texts.
+Version `3.1` of the corpus consists of XML files containing laws of the Russian Federation, decrees of the President of the Russian Federation, resolutions of the Government and other acts published through July 2026; the data were last updated from the source on 2 August 2026. Each XML file contains the text of an act and the legal metadata extracted from the source.
 
-The source of texts and metadata is the Information legal system "The legislation of Russian Federation" (IPS Zakonodatelstvo RF) [pravo.gov.ru](http://pravo.gov.ru)). This dabase is state-owned, though not considered to be official publication: it is a plaintext representation of official journals wherein the legislation was published. 
+The texts and metadata come from IPS Zakonodatelstvo Rossii ([pravo.gov.ru](http://pravo.gov.ru)). This database is state-owned but is not an official publication: it provides plain-text versions of the official gazettes in which the legislation was published.
 
 #### Number of Legal Acts Adopted Annually, 1991–2025
 
@@ -27,71 +30,72 @@ The source of texts and metadata is the Information legal system "The legislatio
 </div>
 <br>
 
-## Schema development
+## Schema
 
-Data should be supplied in a format that is convenient and compatible. We rely on [Akoma Ntoso](http://www.akomantoso.org/). However, so far our corpus is not entirely compatible with it: we do not mark-up the internal document structure yet.
+Data should be provided in a convenient and interoperable format. We follow the [Akoma Ntoso](http://www.akomantoso.org/) standard; however, the corpus is not yet fully compatible with it, since we do not yet mark up the internal structure of documents.
 
 ## XML structure
 
-XML structure is reported in the below example with comments. All fields are not mandatory and are present in a document only if the information exists.
+The XML structure is shown in the annotated example below. None of the fields is mandatory: an element is present in a document only if the source provides the corresponding information.
 
 ```xml
-<act> <!-- Legal act as the type of a document -->
-  <meta> <!-- major sections are metadata and text -->
-    <identification> <!-- see the Limitations on information about legal act identification in Russia -->
-      <pravogovruNd val="000000000" /> <!-- document internal number at the IPS Zakonodatelstvo 
-      website at the moment of download. It may be subject to change -->
-      <issuedByIPS val="Entity that issued the act according to the IPS Zakonodatelstvo" />
-      <docdateIPS val="00.00.0000" /> <!-- document day of signature according to the IPS 
-      Zakonodatelstvo, date format is dd.mm.yyyy-->
-      <docNumberIPS val="000" /> <!-- document number at signature according to the IPS Zakonodatelstvo -->
-      <headingIPS>title of the document in the IPS Zakonodatelstvo.</headingIPS> 
-      <doc_typeIPS val="Document type as was in the source"/>
-      <doc_author_normal_formIPS val="State organ that adopted the act, in normal language form"/>
-      <signedIPS val="______"/> <!-- Person name who signed this legal act as provided in the source -->
-      <statusIPS val="Утратил силу"/> <!-- In force, Not in force, In force with amendments: Acting status at the date of scrapping and as it was provided by the source -->
-      <actual_datetimeIPS val="1710792705.7460072"/> <!-- Date and time when this data was scrapped from the original website -->
-      <actual_datetime_humanIPS val="Mon Mar 18 23:11:45 2024"/> <!-- Date and time when this data was scrapped from the original website, in human readable format -->
-      <is_widely_used val="1"/></identification> <!-- 1 if yes, 0 if no: is the document normative and in wide use (see article preprint for the details) -->
+<act> <!-- Root element: a legal act as the type of document -->
+  <meta> <!-- The two main sections are metadata and text -->
+    <identification> <!-- See Limitations on the identification of legal acts in Russia -->
+      <pravogovruNd val="000000000" /> <!-- Internal document number on the IPS Zakonodatelstvo
+      website at the time of download. It may change -->
+      <issuedByIPS val="Body that issued the act according to IPS Zakonodatelstvo" />
+      <docdateIPS val="00.00.0000" /> <!-- Date of signature according to IPS Zakonodatelstvo,
+      format dd.mm.yyyy -->
+      <docNumberIPS val="000" /> <!-- Number assigned to the document at signature, according to IPS Zakonodatelstvo -->
+      <headingIPS>Title of the document in IPS Zakonodatelstvo</headingIPS>
+      <doc_typeIPS val="Document type as given in the source"/>
+      <doc_author_normal_formIPS val="State body that adopted the act, in normalized form"/>
+      <signedIPS val="______"/> <!-- Name of the person who signed the act, as given in the source -->
+      <statusIPS val="Утратил силу"/> <!-- In force / No longer in force / In force with amendments: status at the time of scraping, as given in the source -->
+      <actual_datetimeIPS val="1710792705.7460072"/> <!-- Date and time when the data were scraped from the source website (Unix time) -->
+      <actual_datetime_humanIPS val="Mon Mar 18 23:11:45 2024"/> <!-- The same, in human-readable format -->
+      <is_widely_used val="1"/> <!-- 1 = yes, 0 = no: whether the document is normative and widely used (see the preprint for details) -->
     </identification>
     <references>
-      <classifierByIPS val="000.000.000.000.000" /> <!-- classification code according to the IPS Zakonodatelstvo -->
+      <classifierByIPS val="000.000.000.000.000" /> <!-- Classification code according to IPS Zakonodatelstvo -->
     </references>
     <keywords>
-      <keywordByIPS val="KEYWORD" /> 
+      <keywordByIPS val="KEYWORD" />
     </keywords>
   </meta>
   <body>
-    <textIPS><-- Text parsed from the IPS Zakonodatelstvo --> 
-    <!-- It can include hyperlinks to other acts, mostly amendments,
-    like this: --> text <ref>linked text</ref> text 
+    <textIPS> <!-- Text parsed from IPS Zakonodatelstvo.
+    It may contain hyperlinks to other acts, mostly amendments,
+    like this: --> text <ref>linked text</ref> text
     </textIPS>
-    <taggedTextIPS> <-- CONLL_U morphosyntactic tagged text, cleaned -->
-    </taggedTextIPS> 
+    <taggedTextIPS> <!-- Cleaned text with morphosyntactic tagging in CoNLL-U format -->
+    </taggedTextIPS>
   </body>
 </act>
 ```
 
 ## Limitations
 
-This corpus does not represent the entirety of the legal acts but rather it represents the universe of documents published electronically in the source.
+The corpus does not cover the entirety of Russian legal acts; rather, it represents the universe of documents published electronically in the source.
 
-There is no uniform identification number of a legal act in Russia, the identification might be by three attributes combined: the official document number, the date of signature and the state organ that adopted the document. Pravo.gov.ru ND is an internal database ID it is not official and may change.
+Russia has no uniform identification number for legal acts: an act can be identified only by a combination of three attributes, namely its official number, its date of signature and the state body that adopted it. The pravo.gov.ru `nd` is an internal database ID; it is not official and may change.
 
-Only first versions of acts (as were initially signed by relevant body) are taken. The corpus does not include consolidated (with further amendments) texts actual to the present date. It could only happen if the initial publications (pre-1990) already included amendments.
+Only the original versions of acts (as initially signed by the adopting body) are included. The corpus does not contain consolidated texts incorporating subsequent amendments up to the present date. Amended text may appear only where the initial publication (for pre-1990 acts) already incorporated amendments.
 
-## Applications
+## Publications using the corpus
 
-- Saveliev (2018). On creating and using text of the Russian Federation corpus of legal acts acts as open dataset. Pravo. Zhurnal Vysshey shkoly ekonomiki, 1, 26–44. [10.17323/2072-8166.2018.1.26.44](https://law-journal.hse.ru/article/view/20373)
+The authors have published several studies based on this and earlier versions of the corpus (listed in the original language):
 
-- Kuchakov, Saveliev (2018). The complexity of the Russian legislation from the lexical and syntactic
-perspective (Slozhnost’ pravovyh aktov v Rossii: leksicheskoe i sintaksicheskoe kachestvo tekstov). IRL European University. [https://enforce.spb.ru/images/analit_zapiski/memo_readability_2018_web.pdf](https://enforce.spb.ru/images/analit_zapiski/memo_readability_2018_web.pdf) 
+- Савельев Д. А. (2018). О создании и перспективах использования корпуса текстов российских правовых актов как набора открытых данных. *Право. Журнал Высшей школы экономики*, 1, 26–44. [10.17323/2072-8166.2018.1.26.44](https://law-journal.hse.ru/article/view/20373)
 
-- Saveliev (2020). Study of the complexity of sentences that make up the texts of legal acts of the authorities of the Russian Federation. Pravo. Zhurnal Vysshey shkoly ekonomiki, 1, 50-74. [10.17323/2072-8166.2020.1.50.74](https://law-journal.hse.ru/article/view/20098)
+- Кучаков Р. К., Савельев Д. А. (2018). Сложность правовых актов в России: лексическое и синтаксическое качество текстов. Под ред. Д. Скугаревского. Серия «Аналитические записки по проблемам правоприменения». СПб.: ИПП ЕУСПб. 20 с. [Link](https://enforce.spb.ru/images/analit_zapiski/memo_readability_2018_web.pdf)
 
-- Kuchakov, Saveliev (2025). The complexity of the Russian legislation from the lexical and syntactic perspective, 1991–2023. Vestnik of Saint Petersburg University. Law, 16(3), 796–823. [10.21638/spbu14.2025.313](https://lawjournal.spbu.ru/article/view/18768)
+- Савельев Д. А. (2020). Исследование сложности предложений, составляющих тексты правовых актов органов власти Российской Федерации. *Право. Журнал Высшей школы экономики*, 1, 50–74. [10.17323/2072-8166.2020.1.50.74](https://law-journal.hse.ru/article/view/20098)
 
-- Савельев (2026). «Кто ясно мыслит, тот ясно излагает», или Зачем в законодательстве Российской Федерации словосочетание «Российская Федерация» упоминается 5 миллионов раз. Закон, 4. https://zakon.ru/publication/igzakon/11650
+- Кучаков Р. К., Савельев Д. А. (2025). Сложность правовых актов в России: лексическое и синтаксическое качество текстов 1991–2023 годов. *Вестник Санкт-Петербургского университета. Право*, 16(3), 796–823. [10.21638/spbu14.2025.313](https://lawjournal.spbu.ru/article/view/18768)
+
+- Савельев Д. А. (2026). «Кто ясно мыслит, тот ясно излагает», или Зачем в законодательстве Российской Федерации словосочетание «Российская Федерация» упоминается 5 миллионов раз. *Закон*, 4. [Link](https://zakon.ru/publication/igzakon/11650)
 
 #### Readability Trends in Legal Acts: 1991–2023. Type-Token Ratio (TTR)
 
@@ -101,7 +105,7 @@ perspective (Slozhnost’ pravovyh aktov v Rossii: leksicheskoe i sintaksichesko
 </div>
 <br>
 
-#### Readability Trends in Legal Acts: 1991–2023. Dependency length (maxDepLen)
+#### Readability Trends in Legal Acts: 1991–2023. Dependency Length (maxDepLen)
 
 <br>
 <div align="center" width="60%">
@@ -111,40 +115,47 @@ perspective (Slozhnost’ pravovyh aktov v Rossii: leksicheskoe i sintaksichesko
 
 ## License
 
-<a rel="license" href="https://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></a><br />
-Creative Commons License Attribution 4.0 International (CC BY 4.0).
+Under Russian law, the texts of legal acts are not subject to copyright and may be freely distributed.
+
+All other materials are licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+
+<a rel="license" href="https://creativecommons.org/licenses/by/4.0/"><img alt="Creative Commons License" style="border-width:0" src="https://i.creativecommons.org/l/by/4.0/88x31.png" /></a>
 
 ## Citation
 
-Please cite as:
+If you use this corpus in your research, please cite:
 
-Saveliev, Kuchakov (2024) The Russian Legislative Corpus. [arXiv:2406.04855](https://arxiv.org/abs/2406.04855).
+Saveliev, Kuchakov (2024). The Russian Legislative Corpus. [arXiv:2406.04855](https://arxiv.org/abs/2406.04855).
 
-``` tex
-@ruslaw{saveliev2024russian,
+Other publications by the authors are listed under [Publications using the corpus](#publications-using-the-corpus).
+
+```bibtex
+@article{saveliev2024russian,
   title={The {R}ussian {L}egislative {C}orpus},
-  author={{S}aveliev, {D}enis and {K}uchakov, {R}uslan},
+  author={Saveliev, Denis and Kuchakov, Ruslan},
   journal={arXiv preprint arXiv:2406.04855},
   year={2024}
 }
 ```
 
-## Media Coverage
+## Media coverage
 
-- <a href="https://www.youtube.com/watch?v=SP18pPQci64" target="_blank"><img src="figures/youtube.png" alt="youtube" /></a> Публичная лекция, «Открытый корпус текстов российского законодательства» (Март, 2018): https://www.youtube.com/watch?v=SP18pPQci64
-- <a href="https://www.youtube.com/watch?v=gL5eUu8KUr4" target="_blank"><img src="figures/youtube.png" alt="youtube" /></a> Публичная лекция, «Язык права — как родной или как иностранный?» (Март, 2019): https://www.youtube.com/watch?v=gL5eUu8KUr4
-- <a href="https://www.vedomosti.ru/opinion/articles/2017/11/23/742777-zachem-na-29000-stranits" target="_blank"><img src="figures/vedomosti.jpg" alt="vedomosti" /></a> Ведомости, «Зачем нужны законы на 29000 страниц» (Ноябрь, 2017): https://www.vedomosti.ru/opinion/articles/2017/11/23/742777-zachem-na-29000-stranits
-- <a href="https://www.vedomosti.ru/opinion/articles/2018/12/12/789168-sud-otlichaetsya-ot-tolstogo" target="_blank"><img src="figures/vedomosti.jpg" alt="vedomosti" /></a> Ведомости, «Чем Конституционный суд отличается от Льва Толстого» (Декабрь, 2018): https://www.vedomosti.ru/opinion/articles/2018/12/12/789168-sud-otlichaetsya-ot-tolstogo
-- <a href="https://www.advgazeta.ru/novosti/uchenye-ukazali-na-tendentsiyu-ukhudsheniya-kachestva-zakonov/" target="_blank"><img src="figures/ag.jpeg" alt="ag" /></a> Адвокатская газета, «Ученые указали на тенденцию ухудшения качества законов» (Декабрь, 2018): https://www.advgazeta.ru/novosti/uchenye-ukazali-na-tendentsiyu-ukhudsheniya-kachestva-zakonov/
-- <a href="https://www.vedomosti.ru/opinion/articles/2019/05/30/802835-yazik-sovetskogo-zakona" target="_blank"><img src="figures/vedomosti.jpg" alt="vedomosti" /></a> Ведомости, «Подходит ли язык советского закона для закона 2019 года» (Май, 2019): https://www.vedomosti.ru/opinion/articles/2019/05/30/802835-yazik-sovetskogo-zakona
-- <a href="https://www.vedomosti.ru/opinion/articles/2020/05/27/831308-konstitutsionnoe-dlinnoti" target="_blank"><img src="figures/vedomosti.jpg" alt="vedomosti" /></a> Ведомости, «Конституционное многословие и длинноты» (Май, 2020): https://www.vedomosti.ru/opinion/articles/2020/05/27/831308-konstitutsionnoe-dlinnoti
-- <a href="https://zakon.ru/blog/2021/11/16/bolezn_zlovrednoj_regulyatoriki" target="_blank"><img src="figures/zakon.jpg" alt="zakon" /></a> Закон.ру, «Болезнь зловредной регуляторики» (Ноябрь, 2021): https://zakon.ru/blog/2021/11/16/bolezn_zlovrednoj_regulyatoriki
+Listed in the original language (Russian):
 
-## Acknowledgements
+- <a href="https://www.youtube.com/watch?v=SP18pPQci64" target="_blank"><img src="figures/youtube.png" alt="youtube" /></a> Публичная лекция «Открытый корпус текстов российского законодательства» (март 2018): https://www.youtube.com/watch?v=SP18pPQci64
+- <a href="https://www.youtube.com/watch?v=gL5eUu8KUr4" target="_blank"><img src="figures/youtube.png" alt="youtube" /></a> Публичная лекция «Язык права — как родной или как иностранный?» (март 2019): https://www.youtube.com/watch?v=gL5eUu8KUr4
+- <a href="https://www.vedomosti.ru/opinion/articles/2017/11/23/742777-zachem-na-29000-stranits" target="_blank"><img src="figures/vedomosti.jpg" alt="vedomosti" /></a> Ведомости, «Зачем нужны законы на 29000 страниц» (ноябрь 2017): https://www.vedomosti.ru/opinion/articles/2017/11/23/742777-zachem-na-29000-stranits
+- <a href="https://www.vedomosti.ru/opinion/articles/2018/12/12/789168-sud-otlichaetsya-ot-tolstogo" target="_blank"><img src="figures/vedomosti.jpg" alt="vedomosti" /></a> Ведомости, «Чем Конституционный суд отличается от Льва Толстого» (декабрь 2018): https://www.vedomosti.ru/opinion/articles/2018/12/12/789168-sud-otlichaetsya-ot-tolstogo
+- <a href="https://www.advgazeta.ru/novosti/uchenye-ukazali-na-tendentsiyu-ukhudsheniya-kachestva-zakonov/" target="_blank"><img src="figures/ag.jpeg" alt="ag" /></a> Адвокатская газета, «Ученые указали на тенденцию ухудшения качества законов» (декабрь 2018): https://www.advgazeta.ru/novosti/uchenye-ukazali-na-tendentsiyu-ukhudsheniya-kachestva-zakonov/
+- <a href="https://www.vedomosti.ru/opinion/articles/2019/05/30/802835-yazik-sovetskogo-zakona" target="_blank"><img src="figures/vedomosti.jpg" alt="vedomosti" /></a> Ведомости, «Подходит ли язык советского закона для закона 2019 года» (май 2019): https://www.vedomosti.ru/opinion/articles/2019/05/30/802835-yazik-sovetskogo-zakona
+- <a href="https://www.vedomosti.ru/opinion/articles/2020/05/27/831308-konstitutsionnoe-dlinnoti" target="_blank"><img src="figures/vedomosti.jpg" alt="vedomosti" /></a> Ведомости, «Конституционное многословие и длинноты» (май 2020): https://www.vedomosti.ru/opinion/articles/2020/05/27/831308-konstitutsionnoe-dlinnoti
+- <a href="https://zakon.ru/blog/2021/11/16/bolezn_zlovrednoj_regulyatoriki" target="_blank"><img src="figures/zakon.jpg" alt="zakon" /></a> Закон.ру, «Болезнь зловредной регуляторики» (ноябрь 2021): https://zakon.ru/blog/2021/11/16/bolezn_zlovrednoj_regulyatoriki
 
-The corpus is published as a part of scientific project No 17-18-01618 funded by Russian Science Foundation.
+## Funding
+
+The corpus was published as part of scientific project No. 17-18-01618 funded by the Russian Science Foundation.
 
 ## Contact
 
-Project author: Denis Savelev ([@denissaveliev](https://github.com/denissaveliev)).
+Project author: Denis Saveliev ([@denissaveliev](https://github.com/denissaveliev)).
 For inquiries, please contact Ruslan Kuchakov at [rkuchakov@eu.spb.ru](mailto:rkuchakov@eu.spb.ru).
